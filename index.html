@@ -37,17 +37,7 @@
   #filters button{font-size:.82rem;font-weight:600;background:var(--white);border:1px solid var(--pink);border-radius:99px;padding:5px 13px}
   #filters button.on{background:var(--rose);border-color:var(--rose);color:var(--white)}
   #empty{text-align:center;padding:24px}
-  #box{border-top:2px dashed var(--pink);padding-top:14px}
-  #cName,#cText{width:100%;margin-top:8px;padding:11px 14px;border-radius:18px;border:3px solid var(--white);background:var(--blush);box-shadow:0 4px 14px #e65a8d33;font:inherit;color:var(--deep);resize:vertical}
-  #count{text-align:right;font-size:.75rem}
-  #tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
-  #tabs button{font-size:.85rem;font-weight:600;background:var(--white);border:1px solid var(--pink);border-radius:99px;padding:5px 14px}
-  #tabs button.on{background:var(--rose);border-color:var(--rose);color:var(--white)}
-  .cmt{background:var(--white);border:1px solid var(--blush);border-radius:18px;padding:10px 14px;margin-top:10px;overflow-wrap:anywhere}
-  .cmt b{display:block;font-size:.85rem;color:var(--rose)}
-  .cmt p{white-space:pre-line}
-  .heart{font-size:.85rem;background:var(--pale);border:1px solid var(--pink);border-radius:99px;padding:2px 12px;margin-top:6px}
-  .heart.on{background:var(--blush)}
+  #box{border-top:2px dashed var(--pink);padding-top:14px;text-align:center}
   .thanks{text-align:center;margin-top:36px;color:var(--rose);font-weight:600}
   .page h2{line-height:1.3}
   .menu{display:grid;gap:16px;max-width:420px;margin:0 auto}
@@ -65,13 +55,14 @@
   .hearts{display:flex;gap:8px;font-size:1.3rem;color:var(--rose)}
   .hearts span{animation:wave 1s ease-in-out infinite}
   @keyframes wave{50%{transform:translateY(-10px)}}
+  .slogan{margin-top:6px;font-style:italic;font-weight:600}
   [hidden]{display:none!important}
   footer{text-align:center;font-size:.85rem}
 </style>
 </head>
 <body>
 <section id="menu" class="page">
-  <header><h1>Đuổi Theo Mùa Hạ</h1></header>
+  <header><h1>Đuổi Theo Mùa Hạ</h1><p class="slogan">Tỉnh giấc tan mộng,<br>người bên gối đã không còn<br><small>- Phán Duyệt Tây -</small></p></header>
   <nav class="menu">
     <a href="#nha-tre">Nhà trẻ của Kazn</a>
     <a href="#commission">Commission</a>
@@ -137,21 +128,9 @@
   <a id="dChat" class="btn fill" target="_blank" rel="noopener">Bắt đầu hẹn hò</a>
 
   <section id="box">
-    <h2>💌 Bình luận</h2>
-    <form id="cForm">
-      <input id="cName" maxlength="30" placeholder="Tên bạn là gì?" aria-label="Tên" required>
-      <textarea id="cText" maxlength="1000" rows="4" placeholder="Bạn thấy em ấy thế nào?" aria-label="Bình luận" required></textarea>
-      <div id="count">0/1000</div>
-      <button id="cSend" class="btn fill">Gửi</button>
-    </form>
-    <div id="tabs">
-      <button type="button" data-mode="top">Nổi bật</button>
-      <button type="button" data-mode="new">Mới nhất</button>
-      <button type="button" data-mode="all">Tất cả</button>
-    </div>
-    <p id="cStatus" aria-live="polite"></p>
-    <div id="cList"></div>
-    <button id="more" type="button" class="btn" hidden>Xem thêm</button>
+    <h2>💌 Hòm thư</h2>
+    <p>Feedback và góp ý cho Kazn ở đây nha ♡</p>
+    <a class="btn" href="https://ngl.link/kazn_bel/pix?pts=1" target="_blank" rel="noopener">Gửi thư</a>
   </section>
   <p class="thanks">— Cảm ơn bạn đã ghé thăm nhà của Kazn ♡ —</p>
 </article>
@@ -225,110 +204,7 @@ const CHARS = [
   },
 ];
 // ==================================
-// Dán link Web App của Google Apps Script vào giữa hai dấu ngoặc kép
-const SHEET_URL = "";
 const $ = id => document.getElementById(id);
-
-let currentId, mode = "top", size = 50, ticket = 0;
-const online = !!SHEET_URL;
-// Bộ nhớ trên máy người xem (bị chặn thì vẫn chạy)
-const mem = {};
-const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return k in mem ? mem[k] : d; } };
-const save = (k, v) => { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-
-async function api(body){
-  // gửi dạng text thường để Apps Script nhận được từ web ngoài
-  const res = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify(body) });
-  if (!(await res.json()).ok) throw new Error("fail");
-}
-
-function show(list){
-  $("cStatus").textContent = (online ? "" : "Chế độ xem thử: bình luận chỉ lưu trên máy này. ") +
-    (list.length ? "" : "Chưa có bình luận, mở hàng đi nè");
-  const liked = load("liked", {});
-  $("cList").replaceChildren(...list.map(c => {
-    const box = make("div", "cmt");
-    const heart = make("button", liked[c.id] ? "heart on" : "heart", (liked[c.id] ? "❤️ " : "🤍 ") + (c.hearts || 0));
-    heart.type = "button";
-    heart.onclick = () => toggleHeart(c.id, heart);
-    box.append(make("b", "", c.name), make("p", "", c.text), heart);
-    return box;
-  }));
-  $("more").hidden = !(mode === "all" && list.length >= size);
-}
-
-async function refresh(){
-  const id = currentId, mine = ++ticket;
-  for (const b of $("tabs").children) b.classList.toggle("on", b.dataset.mode === mode);
-  let list;
-  if (!online) list = load("cmt:" + id, []);
-  else {
-    $("cStatus").textContent = "Đang tải...";
-    $("cList").replaceChildren();
-    $("more").hidden = true;
-    try {
-      const data = await (await fetch(SHEET_URL + "?char=" + encodeURIComponent(id))).json();
-      if (!data.ok) throw new Error("fail");
-      list = data.list;
-    } catch {
-      if (mine === ticket) $("cStatus").textContent = "Không tải được bình luận.";
-      return;
-    }
-    if (mine !== ticket) return;
-  }
-  list.sort((a, b) => (mode === "top" ? b.hearts - a.hearts : 0) || b.at - a.at);
-  show(list.slice(0, mode === "all" ? size : 10));
-}
-
-async function toggleHeart(cid, btn){
-  const liked = load("liked", {}), on = !liked[cid], id = currentId;
-  btn.disabled = true;
-  try {
-    if (online){
-      await api({ action: "heart", id: cid, on });
-    } else {
-      const list = load("cmt:" + id, []);
-      const c = list.find(x => x.id === cid);
-      if (c) c.hearts += on ? 1 : -1;
-      save("cmt:" + id, list);
-    }
-    on ? liked[cid] = 1 : delete liked[cid];
-    save("liked", liked);
-    if (id === currentId) refresh();
-  } catch {
-    $("cStatus").textContent = "Thả tim chưa được, thử lại nha.";
-    btn.disabled = false;
-  }
-}
-
-$("cForm").onsubmit = async e => {
-  e.preventDefault();
-  const name = $("cName").value.trim(), text = $("cText").value.trim(), id = currentId;
-  if (!name || !text){ $("cStatus").textContent = "Nhập tên và bình luận đã nha."; return; }
-  $("cSend").disabled = true;
-  try {
-    if (online){
-      await api({ action: "add", char: id, name, text });
-    } else {
-      const list = load("cmt:" + id, []);
-      list.push({ id: Date.now().toString(36), name, text, hearts: 0, at: Date.now() });
-      save("cmt:" + id, list);
-    }
-    save("myName", name);
-    if (id === currentId){
-      $("cText").value = "";
-      $("count").textContent = "0/1000";
-      mode = "new";   // chuyển sang Mới nhất để thấy ngay bình luận vừa gửi
-      refresh();
-    }
-  } catch {
-    $("cStatus").textContent = "Gửi chưa được, thử lại nha.";
-  }
-  $("cSend").disabled = false;
-};
-$("cText").oninput = () => $("count").textContent = $("cText").value.length + "/1000";
-for (const b of $("tabs").children) b.onclick = () => { mode = b.dataset.mode; size = 50; refresh(); };
-$("more").onclick = () => { size += 50; refresh(); };
 
 function make(type, cls, text){
   const e = document.createElement(type);
@@ -354,20 +230,13 @@ function route(){
   $("foot").hidden = page !== "home";
   setTimeout(() => scrollTo(0, page === "home" && fromRoom ? listScroll : 0));
   document.title = c ? c.name : "Đuổi Theo Mùa Hạ";
-  ticket++;
   if (!c) return;
-  currentId = c.id; mode = "top"; size = 50;
   $("dName").textContent = c.name;
   $("dTags").replaceChildren(...chips(c.tags));
   $("dDesc").textContent = c.desc;
   $("dDesc").hidden = !c.desc;
   $("dChat").href = c.link;
-  $("cForm").reset();
-  $("cName").value = load("myName", "");
-  $("count").textContent = "0/1000";
-  $("cList").replaceChildren();
-  $("more").hidden = true;
-  refresh();
+
 }
 
 // bỏ dấu để gõ "lam phuc minh" vẫn ra
