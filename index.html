@@ -57,15 +57,81 @@
   .hearts span{animation:wave 1s ease-in-out infinite}
   @keyframes wave{50%{transform:translateY(-10px)}}
   .slogan{margin-top:6px;font-style:italic;font-weight:600}
+  #luckyOpen{margin:0 0 18px;border-style:dashed}
+  #lucky{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:#5e1d39e6;padding:20px;overflow:hidden}
+  #lucky{overflow-y:auto;align-items:flex-start}
+  .machine{width:min(340px,100%);margin:auto;text-align:center;position:relative;z-index:1;perspective:700px}
+  .gacha{width:230px;margin:0 auto;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(-9deg);filter:drop-shadow(14px 16px 14px #0005)}
+  .cap{width:110px;height:26px;margin:0 auto -8px;position:relative;z-index:2;border-radius:50% 50% 8px 8px;background:linear-gradient(90deg,#b9416f,#ff9ec1 35%,#ffd6e5 45%,#e65a8d 70%,#a5365f)}
+  .globe{width:210px;height:200px;margin:0 auto;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 35% 30%,#fff 0,#fff6 14%,#ffe3ee99 45%,#e9a3bfcc 100%);border:4px solid #fff;box-shadow:inset -18px -20px 30px #b9416f66,inset 10px 10px 20px #fff}
+  .globe::after{content:"";position:absolute;left:28px;top:20px;width:52px;height:30px;border-radius:50%;background:#fffc;transform:rotate(-35deg);filter:blur(3px)}
+  .ball{position:absolute;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;box-shadow:inset -8px -9px 12px #0003,inset 6px 6px 9px #fff,0 4px 6px #0003}
+  .base{height:120px;margin:-14px 8px 0;position:relative;z-index:2;border-radius:20px 20px 28px 28px;background:linear-gradient(90deg,#a5365f,#e65a8d 18%,#ff9ec1 40%,#e65a8d 75%,#96305a);box-shadow:inset 0 6px 6px #fff8,inset 0 -12px 14px #0003}
+  .knob{position:absolute;left:30px;top:30px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9d0d4 55%,#9d8f95);box-shadow:0 7px 0 #7c2a4b,0 9px 10px #0005}
+  .knob::after{content:"";position:absolute;left:8px;right:8px;top:26px;height:12px;border-radius:6px;background:linear-gradient(#fff,#a8999f);box-shadow:0 3px 4px #0005}
+  .chute{position:absolute;right:26px;top:34px;width:74px;height:60px;border-radius:14px 14px 22px 22px;background:#5e1d39;box-shadow:inset 0 8px 10px #000a,0 3px 0 #ffd6e5}
+  #prize{position:absolute;left:14px;bottom:4px;opacity:0}
+  .spinning .gacha{animation:shake .28s linear infinite}
+  .spinning .ball{animation:tumble .55s ease-in-out infinite alternate}
+  .spinning .knob{animation:turn .7s linear infinite}
+  .done #prize{animation:drop .7s cubic-bezier(.3,1.6,.6,1) forwards}
+  @keyframes shake{25%{translate:-4px 0;rotate:-1.5deg}75%{translate:4px 0;rotate:1.5deg}}
+  @keyframes tumble{to{translate:var(--x) var(--y);rotate:300deg}}
+  @keyframes turn{to{rotate:360deg}}
+  @keyframes drop{from{opacity:0;translate:0 -46px}to{opacity:1;translate:0 0}}
+  .panel-lucky{background:var(--pale);border:4px solid var(--pink);border-radius:26px;padding:14px;margin-top:14px}
+  .reel{background:var(--white);border:3px solid var(--blush);border-radius:18px;padding:8px}
+  #rEmoji{font-size:2.6rem;line-height:1.4}
+  #rName{font-weight:700;font-size:1.15rem}
+  .reel.win{animation:pop .5s ease}
+  @keyframes pop{50%{transform:scale(1.08)}}
+  @media (prefers-reduced-motion:reduce){.machine *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+  .confetti{position:absolute;top:-30px;font-size:1.3rem;color:var(--white);animation:fall 2.4s linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
   [hidden]{display:none!important}
   footer{text-align:center;font-size:.85rem}
+
+  /* ===== sổ tay scrapbook ===== */
+  body{background:#fff8f6 linear-gradient(#f6cfdc66 1px,transparent 1px) 0 0/100% 28px;color:var(--deep)}
+  h2 small,.menu small{display:block;font-family:Quicksand,sans-serif;font-size:.85rem;font-weight:600}
+  h2{line-height:1.3}
+  #grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:36px 16px;padding:14px 4px;align-items:start}
+  .card{background:#fff;border:1px solid #f1dde3;border-radius:4px;overflow:visible;padding:10px 10px 14px;box-shadow:0 6px 16px #8f2e5530;rotate:-2deg;transition:rotate .2s,scale .2s}
+  .card:nth-child(even){rotate:2deg}
+  .card:nth-child(3n){rotate:-1deg}
+  .card:hover,.card:focus-visible{rotate:0deg;scale:1.03}
+  .pic{aspect-ratio:1;border-radius:2px;background:var(--tint,#ffd6e5);font-size:3.6rem}
+  .card b{font-family:Pattaya,cursive;font-weight:400;font-size:1.25rem}
+  .tags span{border-radius:6px;border:2px solid #fff;background:var(--blush);box-shadow:0 1px 3px #8f2e5540}
+  .tags span:nth-child(3n+2){background:#fff0c2;rotate:2deg}
+  .tags span:nth-child(3n){background:#e6dcff;rotate:-2deg}
+  .tags span.adult{background:var(--rose)}
+  .tape{position:absolute;top:-11px;left:50%;width:84px;height:24px;translate:-50% 0;rotate:-4deg;background:repeating-linear-gradient(45deg,var(--tape) 0 7px,#fff9 7px 12px);opacity:.85}
+  .sticker{position:absolute;font-size:1.9rem;line-height:1;filter:drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff) drop-shadow(0 -2px #fff) drop-shadow(0 2px 2px #0003);pointer-events:none}
+  .s1{left:-10px;top:-8px;rotate:-18deg}
+  .s2{right:-10px;top:52%;rotate:16deg}
+  .new{top:-12px;right:-10px;rotate:8deg;z-index:2}
+  #room:not([hidden]){background:#fff;border:1px solid #f1dde3;border-radius:6px;box-shadow:0 6px 20px #8f2e5526;margin-top:20px;margin-bottom:20px;width:calc(100% - 24px)}
+
+  /* ===== bản trầm, gọn ===== */
+  :root{--pale:#faf6f5;--blush:#ece0e2;--pink:#d3b6bd;--rose:#9d5c6d;--deep:#523c43}
+  body{background:#fbf8f6}
+  #grid{grid-template-columns:minmax(0,340px);justify-content:center;gap:40px}
+  @media (min-width:700px){#grid{grid-template-columns:repeat(2,minmax(0,340px));gap:44px 28px}}
+  .card,.card:nth-child(n){rotate:none;padding:12px 12px 20px;border-color:#eee6e4;box-shadow:0 4px 18px #523c4318}
+  .card:hover,.card:focus-visible{scale:1.01}
+  .pic{aspect-ratio:4/5;background:#f1e9e8}
+  .tags span,.tags span:nth-child(n){background:none;border:1px solid var(--pink);box-shadow:none;rotate:none;border-radius:99px}
+  .tags span.adult{background:var(--rose);border-color:var(--rose)}
+  .tape{width:96px;height:22px;rotate:-2deg;background:#dcc8b6b3}
+  .new{rotate:none}
 </style>
 </head>
 <body>
 <section id="menu" class="page">
   <header><h1>Đuổi Theo Mùa Hạ</h1><p class="slogan">Tỉnh giấc tan mộng,<br>người bên gối đã không còn<br><small>- Phán Duyệt Tây -</small></p></header>
   <nav class="menu">
-    <a href="#nha-tre">Nhà trẻ của Kazn</a>
+    <a href="#nha-tre">Sổ tay bạn trai<small>(Tổng hợp char)</small></a>
     <a href="#commission">Commission</a>
     <a href="#nen-tang">Các nền tảng Kazn dùng</a>
   </nav>
@@ -104,14 +170,35 @@
   <div class="panel"><h3>Google AI Studio</h3></div>
 </section>
 
+<div id="lucky" role="dialog" aria-modal="true" aria-label="Máy quay may mắn" hidden>
+  <div class="machine" id="machine">
+    <div class="gacha" aria-hidden="true">
+      <div class="cap"></div>
+      <div class="globe" id="globe"></div>
+      <div class="base">
+        <div class="knob"></div>
+        <div class="chute"><div class="ball" id="prize"></div></div>
+      </div>
+    </div>
+    <div class="panel-lucky">
+      <div class="reel" id="reel"><div id="rEmoji">🎀</div><div id="rName">Bấm quay đi nè</div></div>
+      <p id="rMsg" aria-live="polite"></p>
+      <button id="spin" class="btn fill">Quay</button>
+      <button id="meet" class="btn fill" hidden>Kết nối với bạn nhỏ ♡</button>
+      <button id="luckyClose" class="btn">Đóng</button>
+    </div>
+  </div>
+</div>
+
 <div id="loader" role="status" hidden>
-  <div>Đợi web load một chút nhé ♡</div>
+  <div id="loadText">Đợi web load một chút nhé ♡</div>
   <div class="bar"><div id="fill"></div></div>
   <div class="hearts" aria-hidden="true"><span style="animation-delay:0.00s">♡</span><span style="animation-delay:0.12s">♡</span><span style="animation-delay:0.24s">♡</span><span style="animation-delay:0.36s">♡</span><span style="animation-delay:0.48s">♡</span><span style="animation-delay:0.60s">♡</span><span style="animation-delay:0.72s">♡</span></div>
 </div>
 
 <main id="home" hidden>
-  <div class="top"><h2>Nhà trẻ của Kazn</h2><a class="back" href="#">← Quay lại</a></div>
+  <div class="top"><h2>Sổ tay bạn trai<small>(Tổng hợp char)</small></h2><a class="back" href="#">← Quay lại</a></div>
+  <button id="luckyOpen" class="btn">🎰 Hôm nay chơi với bạn nhỏ nào nhỉ?</button>
   <input id="search" type="search" placeholder="🔍 Tìm theo tên hoặc tag...">
   <div id="filters" class="tags"></div>
   <div id="grid"></div>
@@ -287,6 +374,7 @@ function makeCard(c){
   const tags = make("div", "tags");
   tags.append(...chips(c.tags));
   card.append(pic, make("b", "", c.name + " " + c.emoji), tags);
+  card.append(make("span", "tape"));
   if (c.isNew) card.append(make("span", "new", "Mới nhất"));
   card.onclick = () => location.hash = c.id;
   return card;
@@ -336,7 +424,86 @@ for (const a of document.querySelectorAll(".menu a")) a.onclick = e => {
     setTimeout(() => { $("loader").hidden = true; $("loader").classList.remove("run"); }, 50);
   }, 1900);
 };
-onhashchange = route;
+// ===== máy quay may mắn =====
+let winner = null, spinTimer = null;
+const COLORS = ["#ff9ec1","#ffd6e5","#c9b6ff","#ffe29a","#b5e3d0"];
+// mỗi char là một viên trong lồng kính
+[[18,132],[62,146],[108,142],[148,124],[36,98],[84,108],[126,94],[8,88],[62,70],[108,56],[150,78]].forEach(([x,y],i) => {
+  const c = CHARS[i % CHARS.length], b = make("div", "ball", c.emoji);
+  b.style.cssText = `left:${x}px;top:${y}px;background:${COLORS[i % COLORS.length]};--x:${(i % 2 ? -1 : 1) * (18 + i * 3)}px;--y:${-20 - i * 7 % 60}px;animation-delay:-${i * .13}s`;
+  $("globe").append(b);
+});
+function show(c){ $("rEmoji").textContent = c.emoji; $("rName").textContent = c.name; }
+function closeLucky(){
+  clearTimeout(spinTimer);
+  $("lucky").hidden = true;
+  document.querySelectorAll(".confetti").forEach(e => e.remove());
+}
+function celebrate(){
+  for (let i = 0; i < 40; i++){
+    const e = make("span", "confetti", ["♡","✿","✦","🎉"][i % 4]);
+    e.style.left = Math.random() * 100 + "%";
+    e.style.animationDelay = Math.random() + "s";
+    e.onanimationend = () => e.remove();
+    $("lucky").append(e);
+  }
+}
+$("luckyOpen").onclick = () => {
+  $("lucky").hidden = false;
+  $("rEmoji").textContent = "🎀";
+  $("rName").textContent = "Bấm quay đi nè";
+  $("rMsg").textContent = "";
+  $("spin").textContent = "Quay";
+  $("spin").disabled = false;
+  $("meet").hidden = true;
+  $("machine").classList.remove("spinning", "done");
+};
+$("spin").onclick = () => {
+  // không trùng em vừa ra
+  const pool = CHARS.filter(c => c !== winner);
+  winner = pool[Math.floor(Math.random() * pool.length)];
+  $("spin").disabled = true;
+  $("meet").hidden = true;
+  $("rMsg").textContent = "Đang quay...";
+  $("reel").classList.remove("win");
+  $("machine").classList.remove("done");
+  $("machine").classList.add("spinning");
+  let step = 0;
+  (function tick(){
+    if (++step < 28){
+      show(CHARS[step % CHARS.length]);
+      spinTimer = setTimeout(tick, 50 + step * step / 2);
+      return;
+    }
+    show(winner);
+    $("machine").classList.remove("spinning");
+    $("prize").textContent = winner.emoji;
+    $("prize").style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+    $("machine").classList.add("done");
+    $("reel").classList.add("win");
+    $("rMsg").textContent = "🎉 Chúc mừng! Hôm nay bạn có hẹn với " + winner.name;
+    $("spin").textContent = "Quay lại lần nữa";
+    $("spin").disabled = false;
+    $("meet").hidden = false;
+    celebrate();
+  })();
+};
+$("meet").onclick = () => {
+  const c = winner;
+  closeLucky();
+  $("loadText").textContent = "Đang kết nối với " + c.name + " " + c.emoji + "...";
+  $("loader").classList.add("run");
+  $("loader").hidden = false;
+  setTimeout(() => {
+    $("loader").hidden = true;
+    $("loader").classList.remove("run");
+    $("loadText").textContent = "Đợi web load một chút nhé ♡";
+    location.hash = c.id;
+  }, 1900);
+};
+$("luckyClose").onclick = closeLucky;
+
+onhashchange = () => { closeLucky(); route(); };
 route();
 </script>
 </body>
