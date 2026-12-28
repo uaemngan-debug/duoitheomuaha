@@ -80,6 +80,46 @@ const CHARS = [
     image: "minh.jpg",
     link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221l7tK7hIZSF0ccJK5kQTiMpMZk6SZp9hx%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
+  {
+    id: "bac-nghien-tu",
+    name: "Bạc Nghiễn Tư",
+    tags: ["Ngoại quốc", "Sếp", "Giả người yêu", "Cún lớn", "Tâm cơ", "NSFW"],
+    desc: "",
+    image: "",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2214djBUUJAqfGJ84RjkmLnwYxtAUBVh1n6%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "yen-hoai-tu",
+    name: "Yến Hoài Tự",
+    tags: ["Lưu manh", "Cún hư", "Hàng xóm", "HLV bơi", "NSFW"],
+    desc: "",
+    image: "",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221aQhpmSP8fRWBZGsraeprYHywKuWP6WM2%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "tu-van-an",
+    name: "Từ Vân An",
+    tags: ["Hòa thượng", "Ngược tâm", "Chinh phục", "Máy dập", "NSFW"],
+    desc: "",
+    image: "",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221kxGg9fiH7eA9glNS0x4hZ9OMyPKLes31%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "chu-thoi-dien",
+    name: "Chu Thời Diên",
+    tags: ["Ngược", "Người yêu cũ", "Trùng sinh", "Chữa lành", "Cưng chiều"],
+    desc: "",
+    image: "",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2210hcu6tYmgNiuZbv7Vzzp78k9en997FmR%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "tan-da-bach",
+    name: "Tần Dã Bạch",
+    tags: ["Người yêu cũ", "Thiên kim giả", "Thiếu gia thật", "Ngược nhẹ", "Cún tâm cơ", "NSFW"],
+    desc: "",
+    image: "",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221ED2PjE_gp2CKdABVTejCuTA5TLGPQ01M%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
 ];
 // ==================================
 // Dán cấu hình Firebase vào đây để bật bình luận
@@ -171,7 +211,7 @@ const picked = new Set();
 function makeCard(c){
   const card = make("button", "card");
   const pic = make("div", "pic", c.image ? "" : "🌻");
-  if (c.image){ const img = make("img"); img.src = c.image; img.alt = c.name; pic.append(img); }
+  if (c.image){ const img = make("img"); img.src = c.image; img.alt = c.name; img.onerror = () => pic.textContent = "🌻"; pic.append(img); }
   const tags = make("div", "tags");
   tags.append(...chips(c.tags));
   card.append(pic, make("b", "", c.name), tags);
