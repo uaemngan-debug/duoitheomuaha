@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đuổi Theo Mùa Hạ</title>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{--pale:#fff0f5;--blush:#ffd6e5;--pink:#ff9ec1;--rose:#e65a8d;--deep:#8f2e55;--white:#fff}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:linear-gradient(180deg,var(--blush),var(--pale) 40%,var(--white));min-height:100vh;color:var(--deep);font-family:Quicksand,sans-serif;line-height:1.6}
   main,footer{max-width:760px;margin:auto;padding:24px 16px}
   header{text-align:center;padding:36px 0 24px}
-  h1,h2{font-family:'Dancing Script',cursive}
-  h1{font-size:clamp(3rem,13vw,5rem);line-height:1.15;color:var(--rose);text-shadow:3px 3px 0 var(--white)}
-  h2{font-size:2rem;color:var(--rose)}
+  h1,h2{font-family:'Great Vibes',cursive;font-weight:400}
+  h1{font-size:clamp(3.2rem,14vw,5.5rem);line-height:1.15;color:var(--rose);text-shadow:3px 3px 0 var(--white)}
+  h2{font-size:2.4rem;color:var(--rose)}
   #grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,260px));justify-content:center;gap:18px}
   button{font:inherit;color:inherit;cursor:pointer}
   .card{background:var(--white);border:2px solid var(--blush);border-radius:24px;overflow:hidden;box-shadow:0 8px 24px #e65a8d26;padding-bottom:14px}
@@ -33,6 +33,10 @@
   #filters button{font-size:.82rem;font-weight:600;background:var(--white);border:1px solid var(--pink);border-radius:99px;padding:5px 13px}
   #filters button.on{background:var(--rose);border-color:var(--rose);color:var(--white)}
   #empty{text-align:center;padding:24px}
+  #box{margin-top:18px;border-top:2px dashed var(--blush);padding-top:12px}
+  #cName,#cText{width:100%;margin-top:8px;padding:10px 14px;border-radius:16px;border:2px solid var(--blush);font:inherit;color:var(--deep);resize:vertical}
+  .cmt{text-align:left;background:var(--pale);border-radius:16px;padding:10px 14px;margin-top:8px;overflow-wrap:anywhere;white-space:pre-line}
+  .cmt b{display:block;font-size:.85rem;color:var(--rose)}
   [hidden]{display:none!important}
   footer{text-align:center;font-size:.85rem}
 </style>
@@ -52,8 +56,16 @@
   <div class="tags" id="dTags"></div>
   <p id="dDesc"></p>
   <a id="dChat" class="btn fill" target="_blank" rel="noopener">Chat ngay</a>
-  <a id="dFeedback" class="btn" target="_blank" rel="noopener">💌 Gửi feedback cho em này</a>
-  <p id="soon">💌 Hộp feedback sắp mở nha</p>
+  <section id="box">
+    <h2>💌 Feedback</h2>
+    <form id="cForm">
+      <input id="cName" maxlength="30" placeholder="Tên của bạn (để trống là ẩn danh)" aria-label="Tên">
+      <textarea id="cText" maxlength="500" rows="3" placeholder="Bạn thấy em ấy thế nào?" aria-label="Bình luận" required></textarea>
+      <button id="cSend" class="btn fill">Gửi</button>
+    </form>
+    <p id="cStatus" aria-live="polite"></p>
+    <div id="cList"></div>
+  </section>
   <form method="dialog"><button class="btn">← Quay lại</button></form>
 </dialog>
 
@@ -61,16 +73,77 @@
 // ====== CHỈ CẦN SỬA PHẦN NÀY ======
 const CHARS = [
   {
+    id: "lam-phuc-minh",   // mã riêng cho hộp bình luận, đừng đổi sau khi đăng
     name: "Lâm Phúc Minh",
     tags: ["Cún con", "Khiếm thính", "Chữa lành", "Bạn trai qua mạng", "NSFW"],
     desc: "",      // giới thiệu về char
-    image: "",     // vd: "minh.jpg"
-    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2214GG4L2B_pxx5pDP33fptN0XR4A6_ngnK%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
-    feedback: ""   // dán link Google Form vào đây
+    image: "minh.jpg",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221l7tK7hIZSF0ccJK5kQTiMpMZk6SZp9hx%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
 ];
 // ==================================
+// Dán cấu hình Firebase vào đây để bật bình luận
+const firebaseConfig = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  appId: ""
+};
 const $ = id => document.getElementById(id);
+
+let fs, db, stop, currentId;
+async function loadDb(){
+  if (db) return;
+  const base = "https://www.gstatic.com/firebasejs/13.5.1/";
+  const app = await import(base + "firebase-app.js");
+  fs = await import(base + "firebase-firestore.js");
+  db = fs.getFirestore(app.initializeApp(firebaseConfig));
+}
+const comments = id => fs.collection(db, "feedback", id, "comments");
+
+async function openComments(id){
+  currentId = id;
+  if (stop) stop();
+  stop = null;
+  $("cList").replaceChildren();
+  $("cForm").reset();
+  $("cForm").hidden = !firebaseConfig.projectId;
+  $("cStatus").textContent = firebaseConfig.projectId ? "Đang tải..." : "Hộp feedback sắp mở nha";
+  if (!firebaseConfig.projectId) return;
+  try {
+    await loadDb();
+    if (id !== currentId) return;
+    if (stop) stop();
+    stop = fs.onSnapshot(fs.query(comments(id), fs.orderBy("at", "desc"), fs.limit(50)), snap => {
+      $("cStatus").textContent = snap.empty ? "Chưa có bình luận, mở hàng đi nè" : "";
+      $("cList").replaceChildren(...snap.docs.map(d => {
+        const box = make("div", "cmt");
+        box.append(make("b", "", d.data().name), d.data().text);
+        return box;
+      }));
+    }, () => { $("cStatus").textContent = "Không tải được bình luận."; });
+  } catch (e) {
+    $("cStatus").textContent = "Không tải được bình luận.";
+  }
+}
+
+$("cForm").onsubmit = async e => {
+  e.preventDefault();
+  const text = $("cText").value.trim();
+  if (!text || !db) return;
+  $("cSend").disabled = true;
+  try {
+    await fs.addDoc(comments(currentId), {
+      name: $("cName").value.trim() || "Ẩn danh",
+      text,
+      at: fs.serverTimestamp()
+    });
+    $("cText").value = "";
+  } catch (err) {
+    $("cStatus").textContent = "Gửi chưa được, thử lại nha.";
+  }
+  $("cSend").disabled = false;
+};
 
 function make(type, cls, text){
   const e = document.createElement(type);
@@ -87,9 +160,7 @@ function openChar(c){
   $("dDesc").textContent = c.desc;
   $("dDesc").hidden = !c.desc;
   $("dChat").href = c.link;
-  $("dFeedback").hidden = !c.feedback;
-  $("soon").hidden = !!c.feedback;
-  if (c.feedback) $("dFeedback").href = c.feedback;
+  openComments(c.id);
   $("detail").showModal();
 }
 
