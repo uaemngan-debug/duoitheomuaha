@@ -1,8 +1,126 @@
-☾
-☰
-góc nhỏ của tui
-Nơi cất mấy đứa con tinh thần
-🌷 Để lại lời nhắn cho tui nha
-Viết lời nhắn
-Facebook · TikTok
-Vui lòng không repost, chỉnh sửa hay nhận OC làm của mình.
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góc nhỏ của tui</title>
+<style>
+  :root{--bg:#10142a;--card:#1a2040;--text:#f4f1ff;--muted:#a9afd0;--accent:#ffd98e;--line:#2e366a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}
+  main,footer{max-width:880px;margin:auto;padding:24px 16px}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:1.4rem}
+  button{font:inherit;color:inherit;cursor:pointer;background:none;border:1px solid var(--line);border-radius:99px;padding:7px 16px}
+  .fill{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+  .hero{text-align:center;margin-bottom:22px}
+  .hero h1{font-family:Georgia,serif;font-style:italic;color:var(--accent)}
+  .hero p,.muted{color:var(--muted)}
+  #search{width:100%;padding:11px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1rem}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:20px}
+  .card{border-radius:18px;padding:0;overflow:hidden;background:var(--card);text-align:center}
+  .pic{aspect-ratio:3/4;display:grid;place-items:center;font-size:3rem;background:linear-gradient(160deg,#343d7a,#1a2040)}
+  .pic img{width:100%;height:100%;object-fit:cover}
+  .card b{display:block;padding:10px}
+  .box{margin-top:36px;text-align:center;border:1px dashed var(--line);border-radius:18px;padding:22px}
+  dialog{margin:auto;width:min(440px,92vw);max-height:85vh;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:22px}
+  dialog::backdrop{background:#000a}
+  dialog h2{color:var(--accent);margin-bottom:8px}
+  dialog p{margin-bottom:12px;white-space:pre-line}
+  .row{display:flex;flex-wrap:wrap;gap:8px}
+  a{color:var(--accent)}
+  a.fill{color:var(--bg);text-decoration:none;border-radius:99px;padding:8px 18px}
+  nav a{display:block;padding:9px 0}
+  footer{text-align:center;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="top"><span>☾</span><button id="menuBtn" aria-label="Mở menu">☰</button></div>
+<main>
+  <div class="hero">
+    <h1>góc nhỏ của tui</h1>
+    <p>Nơi cất mấy đứa con tinh thần</p>
+  </div>
+  <input id="search" type="search" placeholder="Tìm char...">
+  <div id="grid"></div>
+  <p id="empty" class="muted" hidden style="text-align:center;padding:24px">Chưa thấy em nào khớp hết.</p>
+  <div class="box">
+    <p>🌷 Để lại lời nhắn cho tui nha</p>
+    <!-- thay link Google Form vào href -->
+    <a class="fill" href="https://example.com" target="_blank" rel="noopener">Viết lời nhắn</a>
+  </div>
+</main>
+<footer>
+  <p><a href="https://example.com">Facebook</a> · <a href="https://example.com">TikTok</a></p>
+  <p>Vui lòng không repost, chỉnh sửa hay nhận OC làm của mình.</p>
+</footer>
+
+<dialog id="menu">
+  <h2>Menu</h2>
+  <nav><a href="#">Trang chủ</a><a href="https://example.com">Góc hỗ trợ</a></nav>
+  <form method="dialog"><button>Đóng</button></form>
+</dialog>
+
+<dialog id="detail">
+  <h2 id="dName"></h2>
+  <p id="dDesc"></p>
+  <div class="row">
+    <a id="dLink" class="fill" target="_blank" rel="noopener">Chat ngay</a>
+    <button id="loreBtn">🔒 Lore ẩn</button>
+  </div>
+  <div id="warn" hidden style="margin-top:14px">
+    <p>Có spoil đó, xem hông?</p>
+    <div class="row"><button id="yes" class="fill">Xem</button><button id="no">Để sau</button></div>
+  </div>
+  <p id="lore" hidden style="margin-top:14px"></p>
+  <form method="dialog" style="margin-top:16px"><button>← Quay lại</button></form>
+</dialog>
+
+<script>
+// ====== CHỈ CẦN SỬA PHẦN NÀY ======
+const CHARS = [
+  { name:"Char 1", emoji:"🌙", image:"", desc:"Giới thiệu ngắn về char.", lore:"Viết lore ẩn ở đây.", link:"https://example.com" },
+  { name:"Char 2", emoji:"⭐", image:"", desc:"Giới thiệu ngắn về char.", lore:"Viết lore ẩn ở đây.", link:"https://example.com" },
+  { name:"Char 3", emoji:"🪐", image:"", desc:"Giới thiệu ngắn về char.", lore:"Viết lore ẩn ở đây.", link:"https://example.com" },
+];
+// ==================================
+const $ = id => document.getElementById(id);
+
+function openChar(c){
+  $("dName").textContent = c.name;
+  $("dDesc").textContent = c.desc;
+  $("dLink").href = c.link;
+  $("lore").textContent = c.lore;
+  $("lore").hidden = $("warn").hidden = true;
+  $("detail").showModal();
+}
+
+function render(){
+  const q = $("search").value.trim().toLowerCase();
+  const list = CHARS.filter(c => c.name.toLowerCase().includes(q));
+  $("grid").replaceChildren(...list.map(c => {
+    const card = document.createElement("button");
+    card.className = "card";
+    const pic = document.createElement("div");
+    pic.className = "pic";
+    if (c.image){
+      const img = document.createElement("img");
+      img.src = c.image; img.alt = c.name; pic.append(img);
+    } else pic.textContent = c.emoji;
+    const name = document.createElement("b");
+    name.textContent = c.name;
+    card.append(pic, name);
+    card.onclick = () => openChar(c);
+    return card;
+  }));
+  $("empty").hidden = list.length > 0;
+}
+
+$("search").oninput = render;
+$("menuBtn").onclick = () => $("menu").showModal();
+$("loreBtn").onclick = () => { $("warn").hidden = false; };
+$("yes").onclick = () => { $("warn").hidden = true; $("lore").hidden = false; };
+$("no").onclick = () => { $("warn").hidden = true; };
+render();
+</script>
+</body>
+</html>
