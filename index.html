@@ -16,7 +16,8 @@
   h2{font-size:2.4rem;color:var(--rose)}
   #grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,260px));justify-content:center;gap:18px}
   button{font:inherit;color:inherit;cursor:pointer}
-  .card{background:var(--white);border:2px solid var(--blush);border-radius:24px;overflow:hidden;box-shadow:0 8px 24px #e65a8d26;padding-bottom:14px}
+  .card{background:var(--white);border:2px solid var(--blush);border-radius:24px;overflow:hidden;box-shadow:0 8px 24px #e65a8d26;padding-bottom:14px;position:relative}
+  .new{position:absolute;top:10px;right:10px;background:var(--rose);color:var(--white);border:2px solid var(--white);border-radius:99px;padding:3px 12px;font-size:.75rem;font-weight:700}
   .pic{aspect-ratio:3/4;display:grid;place-items:center;font-size:4rem;background:linear-gradient(160deg,var(--blush),var(--pink))}
   .pic img{width:100%;height:100%;object-fit:cover}
   .card b{display:block;font-size:1.15rem;padding:10px 8px 6px}
@@ -139,68 +140,104 @@
 // ====== CHỈ CẦN SỬA PHẦN NÀY ======
 const CHARS = [
   {
+    id: "luu-ky-vu",
+    name: "Lưu Kỳ Vũ",
+    emoji: "📚",
+    isNew: true,   // gắn nhãn Mới nhất
+    tags: ["Người yêu cũ", "Giảng viên đại học", "Cưng chiều", "Trai bò sữa", "Vó tu", "NSFW"],
+    desc: "",
+    image: "",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2214GG4L2B_pxx5pDP33fptN0XR4A6_ngnK%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "hua-chau-luan",
+    name: "Hứa Châu Luân",
+    emoji: "🐱",
+    tags: ["Mèo yêu", "Hôn nhân hợp đồng", "Bướng", "Hiểu lầm", "Ngọt sủng", "NSFW"],
+    desc: "",
+    image: "",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221oIeO3cGvhmBYwNluvfzDgwJvp4XC1QLn%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
     id: "lam-phuc-minh",   // mã riêng cho hộp bình luận, đừng đổi sau khi đăng
     name: "Lâm Phúc Minh",
+    emoji: "🌻",
     tags: ["Cún con", "Khiếm thính", "Chữa lành", "Bạn trai qua mạng", "NSFW"],
     desc: "",      // giới thiệu về char
     image: "minh.jpg",
     link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221l7tK7hIZSF0ccJK5kQTiMpMZk6SZp9hx%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
-    id: "tri-tinh-viet",
-    name: "Trì Tinh Việt",
-    tags: ["Thanh mai trúc mã", "Độc miệng", "Cưng chiều", "Cún lớn", "TXVT đại học", "NSFW"],
-    desc: "",
-    image: "",
-    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221y6MPA7kXcLb-Jci0RD0nZKvJdR0JKx6E%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-  },
-  {
-    id: "tieu-vien-thanh",
-    name: "Tiêu Viễn Thanh",
-    tags: ["Nerd boy", "Ngoan", "Nhút nhát", "TXVT đại học", "NSFW"],
-    desc: "",
-    image: "",
-    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221YShzD8Vdb1GFkVOAeCEHK6ZnAIdGcbA8%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-  },
-  {
-    id: "bac-nghien-tu",
-    name: "Bạc Nghiễn Tư",
-    tags: ["Ngoại quốc", "Sếp", "Giả người yêu", "Cún lớn", "Tâm cơ", "NSFW"],
-    desc: "",
-    image: "",
-    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2214djBUUJAqfGJ84RjkmLnwYxtAUBVh1n6%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-  },
-  {
-    id: "yen-hoai-tu",
-    name: "Yến Hoài Tự",
-    tags: ["Lưu manh", "Cún hư", "Hàng xóm", "HLV bơi", "NSFW"],
-    desc: "",
-    image: "",
-    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221aQhpmSP8fRWBZGsraeprYHywKuWP6WM2%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-  },
-  {
     id: "tu-van-an",
     name: "Từ Vân An",
+    emoji: "🪷",
     tags: ["Hòa thượng", "Ngược tâm", "Chinh phục", "Máy dập", "NSFW"],
     desc: "",
     image: "",
     link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221kxGg9fiH7eA9glNS0x4hZ9OMyPKLes31%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
-    id: "chu-thoi-dien",
-    name: "Chu Thời Diên",
-    tags: ["Ngược", "Người yêu cũ", "Trùng sinh", "Chữa lành", "Cưng chiều"],
+    id: "tieu-vien-thanh",
+    name: "Tiêu Viễn Thanh",
+    emoji: "🤓",
+    tags: ["Nerd boy", "Ngoan", "Nhút nhát", "TXVT đại học", "NSFW"],
     desc: "",
     image: "",
-    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2210hcu6tYmgNiuZbv7Vzzp78k9en997FmR%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221YShzD8Vdb1GFkVOAeCEHK6ZnAIdGcbA8%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "tri-tinh-viet",
+    name: "Trì Tinh Việt",
+    emoji: "🧸",
+    tags: ["Thanh mai trúc mã", "Độc miệng", "Cưng chiều", "Cún lớn", "TXVT đại học", "NSFW"],
+    desc: "",
+    image: "",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221y6MPA7kXcLb-Jci0RD0nZKvJdR0JKx6E%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
     id: "tan-da-bach",
     name: "Tần Dã Bạch",
+    emoji: "✈️",
     tags: ["Người yêu cũ", "Thiên kim giả", "Thiếu gia thật", "Ngược nhẹ", "Cún tâm cơ", "NSFW"],
     desc: "",
     image: "",
     link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221ED2PjE_gp2CKdABVTejCuTA5TLGPQ01M%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "giang-canh-nghieu",
+    name: "Giang Cảnh Nghiêu",
+    emoji: "❤️‍🩹",
+    tags: ["Ngược", "Hối hận", "BLHĐ", "Cún con", "Chữa lành", "NSFW"],
+    desc: "",
+    image: "",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221iVTa4VZ5G5f3n0-YKlMNpV45R6zPY1ue%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "yen-hoai-tu",
+    name: "Yến Hoài Tự",
+    emoji: "🐈",
+    tags: ["Lưu manh", "Cún hư", "Hàng xóm", "HLV bơi", "NSFW"],
+    desc: "",
+    image: "",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221aQhpmSP8fRWBZGsraeprYHywKuWP6WM2%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "bac-nghien-tu",
+    name: "Bạc Nghiễn Tư",
+    emoji: "💵",
+    tags: ["Ngoại quốc", "Sếp", "Giả người yêu", "Cún lớn", "Tâm cơ", "NSFW"],
+    desc: "",
+    image: "",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2214djBUUJAqfGJ84RjkmLnwYxtAUBVh1n6%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "chu-thoi-dien",
+    name: "Chu Thời Diên",
+    emoji: "🚓",
+    tags: ["Ngược", "Người yêu cũ", "Trùng sinh", "Chữa lành", "Cưng chiều"],
+    desc: "",
+    image: "",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2210hcu6tYmgNiuZbv7Vzzp78k9en997FmR%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
 ];
 // ==================================
@@ -231,7 +268,7 @@ function route(){
   setTimeout(() => scrollTo(0, page === "home" && fromRoom ? listScroll : 0));
   document.title = c ? c.name : "Đuổi Theo Mùa Hạ";
   if (!c) return;
-  $("dName").textContent = c.name;
+  $("dName").textContent = c.name + " " + c.emoji;
   $("dTags").replaceChildren(...chips(c.tags));
   $("dDesc").textContent = c.desc;
   $("dDesc").hidden = !c.desc;
@@ -245,11 +282,12 @@ const picked = new Set();
 
 function makeCard(c){
   const card = make("button", "card");
-  const pic = make("div", "pic", c.image ? "" : "🌻");
-  if (c.image){ const img = make("img"); img.src = c.image; img.alt = c.name; img.onerror = () => pic.textContent = "🌻"; pic.append(img); }
+  const pic = make("div", "pic", c.image ? "" : c.emoji);
+  if (c.image){ const img = make("img"); img.src = c.image; img.alt = c.name; img.onerror = () => pic.textContent = c.emoji; pic.append(img); }
   const tags = make("div", "tags");
   tags.append(...chips(c.tags));
-  card.append(pic, make("b", "", c.name), tags);
+  card.append(pic, make("b", "", c.name + " " + c.emoji), tags);
+  if (c.isNew) card.append(make("span", "new", "Mới nhất"));
   card.onclick = () => location.hash = c.id;
   return card;
 }
