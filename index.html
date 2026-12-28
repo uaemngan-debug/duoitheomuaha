@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đuổi Theo Mùa Hạ</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pattaya&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{--pale:#fff0f5;--blush:#ffd6e5;--pink:#ff9ec1;--rose:#e65a8d;--deep:#8f2e55;--white:#fff}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:linear-gradient(180deg,var(--blush),var(--pale) 40%,var(--white));min-height:100vh;color:var(--deep);font-family:Quicksand,sans-serif;line-height:1.6}
-  main,footer,#room{max-width:760px;margin:auto;padding:24px 16px}
+  main,footer,#room,.page{max-width:760px;margin:auto;padding:24px 16px}
   header{text-align:center;padding:36px 0 24px}
   h1,h2{font-family:'Great Vibes',cursive;font-weight:400}
-  h1{font-size:clamp(3.2rem,14vw,5.5rem);line-height:1.15;color:var(--rose);text-shadow:3px 3px 0 var(--white)}
+  h1{text-wrap:balance;font-family:Pattaya,cursive;font-size:clamp(3.2rem,14vw,5.5rem);line-height:1.15;color:var(--rose)}
   h2{font-size:2.4rem;color:var(--rose)}
   #grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,260px));justify-content:center;gap:18px}
   button{font:inherit;color:inherit;cursor:pointer}
@@ -49,24 +49,88 @@
   .heart{font-size:.85rem;background:var(--pale);border:1px solid var(--pink);border-radius:99px;padding:2px 12px;margin-top:6px}
   .heart.on{background:var(--blush)}
   .thanks{text-align:center;margin-top:36px;color:var(--rose);font-weight:600}
+  .page h2{line-height:1.3}
+  .menu{display:grid;gap:16px;max-width:420px;margin:0 auto}
+  .menu a{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:1.2rem;color:var(--deep);background:var(--white);border:3px solid var(--pink);border-radius:99px;padding:18px;box-shadow:0 8px 24px #e65a8d26}
+  .panel{background:var(--white);border:2px solid var(--blush);border-radius:24px;padding:18px;margin-top:16px;overflow-wrap:anywhere}
+  .panel h3{color:var(--rose);margin-bottom:6px}
+  .panel p{margin:6px 0}
+  .panel a{color:var(--rose);font-weight:600}
+  .divider{text-align:center;color:var(--pink);margin:16px 0}
+  #loader{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:linear-gradient(180deg,var(--blush),var(--pale));font-weight:700;text-align:center}
+  .bar{width:min(320px,85vw);height:30px;background:var(--white);border:3px solid var(--pink);border-radius:99px;padding:3px;overflow:hidden}
+  #fill{height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(45deg,var(--pink) 0 8px,var(--blush) 8px 16px)}
+  #loader.run #fill{animation:fill 1.8s ease-in-out forwards}
+  @keyframes fill{to{width:100%}}
+  .hearts{display:flex;gap:8px;font-size:1.3rem;color:var(--rose)}
+  .hearts span{animation:wave 1s ease-in-out infinite}
+  @keyframes wave{50%{transform:translateY(-10px)}}
   [hidden]{display:none!important}
   footer{text-align:center;font-size:.85rem}
 </style>
 </head>
 <body>
-<main id="home">
+<section id="menu" class="page">
   <header><h1>Đuổi Theo Mùa Hạ</h1></header>
+  <nav class="menu">
+    <a href="#nha-tre">Nhà trẻ của Kazn</a>
+    <a href="#commission">Commission</a>
+    <a href="#nen-tang">Các nền tảng Kazn dùng</a>
+  </nav>
+</section>
+
+<section id="commission" class="page" hidden>
+  <div class="top"><h2>Commission</h2><a class="back" href="#">← Quay lại</a></div>
+  <div class="panel">
+    <h3>BẢNG GIÁ:</h3>
+    <p>୨ৎ Char lẻ cơ bản: 70.000₫ - 100.000₫</p>
+    <p>୨ৎ Char lẻ nâng cao: 90.000₫ - 120.000₫</p>
+    <p>୨ৎ Hỗ trợ thêm plot: 15.000₫ (tùy chọn)</p>
+    <p>୨ৎ NPC: 5.000₫ / 1 NPC (nếu đã vượt quá 4 NPC có sẵn)</p>
+    <div class="divider">────୨ৎ────</div>
+    <h3>QUY ĐỊNH:</h3>
+    <p>୨ৎ Không nhận OPW, NP</p>
+    <p>୨ৎ Cọc trước 50% hoặc ckf</p>
+    <p>୨ৎ Hỗ trợ chỉnh sửa không giới hạn trong vòng 24h</p>
+    <p>୨ৎ Thời gian nhận char từ 7-14 ngày</p>
+    <p>୨ৎ Trễ deadline quá 1 tuần = mất cọc / từ chối gdich</p>
+    <p>୨ৎ Phụ thu thêm 20% - 50% khi muốn nhận char sớm</p>
+  </div>
+</section>
+
+<section id="nen-tang" class="page" hidden>
+  <div class="top"><h2>Các nền tảng Kazn dùng</h2><a class="back" href="#">← Quay lại</a></div>
+  <div class="panel">
+    <h3>Tiktok</h3>
+    <p><a href="https://www.tiktok.com/@yorr_oldlov?_r=1&amp;_t=ZS-9CbH6pBw3xy" target="_blank" rel="noopener">@yorr_oldlov</a></p>
+  </div>
+  <div class="panel">
+    <h3>Dokichat</h3>
+    <p>UID: 597611260</p>
+    <p>Tên acc: Lười nhưng siêng</p>
+  </div>
+  <div class="panel"><h3>Google AI Studio</h3></div>
+</section>
+
+<div id="loader" role="status" hidden>
+  <div>Đợi web load một chút nhé ♡</div>
+  <div class="bar"><div id="fill"></div></div>
+  <div class="hearts" aria-hidden="true"><span style="animation-delay:0.00s">♡</span><span style="animation-delay:0.12s">♡</span><span style="animation-delay:0.24s">♡</span><span style="animation-delay:0.36s">♡</span><span style="animation-delay:0.48s">♡</span><span style="animation-delay:0.60s">♡</span><span style="animation-delay:0.72s">♡</span></div>
+</div>
+
+<main id="home" hidden>
+  <div class="top"><h2>Nhà trẻ của Kazn</h2><a class="back" href="#">← Quay lại</a></div>
   <input id="search" type="search" placeholder="🔍 Tìm theo tên hoặc tag...">
   <div id="filters" class="tags"></div>
   <div id="grid"></div>
   <p id="empty" hidden>Chưa thấy em nào khớp hết.</p>
 </main>
-<footer id="foot">Vui lòng không repost, chỉnh sửa hay nhận OC làm của mình.</footer>
+<footer id="foot" hidden>Vui lòng không repost, chỉnh sửa hay nhận OC làm của mình.</footer>
 
 <article id="room" hidden>
   <div class="top">
     <h2 id="dName"></h2>
-    <a class="back" href="#">← Quay lại</a>
+    <a class="back" href="#nha-tre">← Quay lại</a>
   </div>
   <div class="tags" id="dTags"></div>
   <p id="dDesc"></p>
@@ -89,7 +153,7 @@
     <div id="cList"></div>
     <button id="more" type="button" class="btn" hidden>Xem thêm</button>
   </section>
-  <p class="thanks">— Cảm ơn bạn đã ghé chơi —</p>
+  <p class="thanks">— Cảm ơn bạn đã ghé thăm nhà của Kazn ♡ —</p>
 </article>
 
 <script>
@@ -161,30 +225,22 @@ const CHARS = [
   },
 ];
 // ==================================
-// Dán cấu hình Firebase vào đây để bật bình luận
-const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: ""
-};
+// Dán link Web App của Google Apps Script vào giữa hai dấu ngoặc kép
+const SHEET_URL = "";
 const $ = id => document.getElementById(id);
 
-let fs, db, stop, currentId, mode = "top", size = 50, ticket = 0;
-const online = !!firebaseConfig.projectId;
+let currentId, mode = "top", size = 50, ticket = 0;
+const online = !!SHEET_URL;
 // Bộ nhớ trên máy người xem (bị chặn thì vẫn chạy)
 const mem = {};
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return k in mem ? mem[k] : d; } };
 const save = (k, v) => { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-async function loadDb(){
-  if (db) return;
-  const base = "https://www.gstatic.com/firebasejs/13.5.1/";
-  const app = await import(base + "firebase-app.js");
-  fs = await import(base + "firebase-firestore.js");
-  db = fs.getFirestore(app.getApps()[0] || app.initializeApp(firebaseConfig));
+async function api(body){
+  // gửi dạng text thường để Apps Script nhận được từ web ngoài
+  const res = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify(body) });
+  if (!(await res.json()).ok) throw new Error("fail");
 }
-const comments = id => fs.collection(db, "feedback", id, "comments");
 
 function show(list){
   $("cStatus").textContent = (online ? "" : "Chế độ xem thử: bình luận chỉ lưu trên máy này. ") +
@@ -203,26 +259,25 @@ function show(list){
 
 async function refresh(){
   const id = currentId, mine = ++ticket;
-  if (stop) stop();
-  stop = null;
   for (const b of $("tabs").children) b.classList.toggle("on", b.dataset.mode === mode);
-  const max = mode === "all" ? size : 10;
-  if (!online){
-    const list = load("cmt:" + id, []).sort((a, b) =>
-      (mode === "top" ? b.hearts - a.hearts : 0) || b.at - a.at);
-    return show(list.slice(0, max));
-  }
-  $("cStatus").textContent = "Đang tải...";
-  try {
-    await loadDb();
+  let list;
+  if (!online) list = load("cmt:" + id, []);
+  else {
+    $("cStatus").textContent = "Đang tải...";
+    $("cList").replaceChildren();
+    $("more").hidden = true;
+    try {
+      const data = await (await fetch(SHEET_URL + "?char=" + encodeURIComponent(id))).json();
+      if (!data.ok) throw new Error("fail");
+      list = data.list;
+    } catch {
+      if (mine === ticket) $("cStatus").textContent = "Không tải được bình luận.";
+      return;
+    }
     if (mine !== ticket) return;
-    const q = fs.query(comments(id), fs.orderBy(mode === "top" ? "hearts" : "at", "desc"), fs.limit(max));
-    stop = fs.onSnapshot(q,
-      snap => show(snap.docs.map(d => ({ id: d.id, ...d.data() }))),
-      () => { $("cStatus").textContent = "Không tải được bình luận."; });
-  } catch {
-    $("cStatus").textContent = "Không tải được bình luận.";
   }
+  list.sort((a, b) => (mode === "top" ? b.hearts - a.hearts : 0) || b.at - a.at);
+  show(list.slice(0, mode === "all" ? size : 10));
 }
 
 async function toggleHeart(cid, btn){
@@ -230,7 +285,7 @@ async function toggleHeart(cid, btn){
   btn.disabled = true;
   try {
     if (online){
-      await fs.updateDoc(fs.doc(db, "feedback", id, "comments", cid), { hearts: fs.increment(on ? 1 : -1) });
+      await api({ action: "heart", id: cid, on });
     } else {
       const list = load("cmt:" + id, []);
       const c = list.find(x => x.id === cid);
@@ -253,8 +308,7 @@ $("cForm").onsubmit = async e => {
   $("cSend").disabled = true;
   try {
     if (online){
-      await loadDb();
-      await fs.addDoc(comments(id), { name, text, hearts: 0, at: fs.serverTimestamp() });
+      await api({ action: "add", char: id, name, text });
     } else {
       const list = load("cmt:" + id, []);
       list.push({ id: Date.now().toString(36), name, text, hearts: 0, at: Date.now() });
@@ -284,22 +338,23 @@ function make(type, cls, text){
 }
 const chips = tags => tags.map(t => make("span", t === "NSFW" ? "adult" : "", t));
 
-let homeScroll = 0;
-// Mỗi char có địa chỉ riêng: trang.html#ma-char
+let listScroll = 0;
+const PAGES = { "": "menu", "#nha-tre": "home", "#commission": "commission", "#nen-tang": "nen-tang" };
+// Mỗi mục, mỗi char có địa chỉ riêng: trang.html#ma
 function route(){
   const c = CHARS.find(x => "#" + x.id === location.hash);
   if (c && c.tags.includes("NSFW") && !confirm("Nội dung 18+. Bạn đã đủ 18 tuổi chưa?")){
-    history.replaceState(null, "", location.pathname + location.search);
+    history.replaceState(null, "", "#nha-tre");
     return route();
   }
-  if (!c && $("room").hidden === false) setTimeout(() => scrollTo(0, homeScroll));
-  if (c && !$("home").hidden) homeScroll = scrollY;
-  $("home").hidden = $("foot").hidden = !!c;
-  $("room").hidden = !c;
+  const page = c ? "room" : PAGES[location.hash] || "menu";
+  const fromRoom = !$("room").hidden;
+  if (c && !$("home").hidden) listScroll = scrollY;
+  for (const id of ["menu", "home", "commission", "nen-tang", "room"]) $(id).hidden = id !== page;
+  $("foot").hidden = page !== "home";
+  setTimeout(() => scrollTo(0, page === "home" && fromRoom ? listScroll : 0));
   document.title = c ? c.name : "Đuổi Theo Mùa Hạ";
   ticket++;
-  if (stop) stop();
-  stop = null;
   if (!c) return;
   currentId = c.id; mode = "top"; size = 50;
   $("dName").textContent = c.name;
@@ -312,7 +367,6 @@ function route(){
   $("count").textContent = "0/1000";
   $("cList").replaceChildren();
   $("more").hidden = true;
-  scrollTo(0, 0);
   refresh();
 }
 
@@ -340,17 +394,41 @@ function render(){
   $("empty").hidden = list.length > 0;
 }
 
-$("filters").append(...[...new Set(CHARS.flatMap(c => c.tags))].map(t => {
+// hiện sẵn SHOWN tag, còn lại nằm trong nút "Tất cả"
+const SHOWN = 6;
+let expanded = false;
+const tagBtns = [...new Set(CHARS.flatMap(c => c.tags))].map(t => {
   const b = make("button", "", t);
   b.onclick = () => {
     picked.has(t) ? picked.delete(t) : picked.add(t);
     b.classList.toggle("on", picked.has(t));
+    drawTags();
     render();
   };
   return b;
-}));
+});
+const allBtn = make("button", "", "");
+allBtn.onclick = () => { expanded = !expanded; drawTags(); };
+function drawTags(){
+  // tag đang chọn thì vẫn hiện dù đã thu gọn
+  tagBtns.forEach((b, i) => b.hidden = !expanded && i >= SHOWN && !picked.has(b.textContent));
+  allBtn.textContent = expanded ? "Thu gọn ▴" : "Tất cả ▾";
+  allBtn.hidden = tagBtns.length <= SHOWN;
+}
+$("filters").append(...tagBtns, allBtn);
+drawTags();
 $("search").oninput = render;
 render();
+// bấm 1 trong 3 mục thì hiện thanh load rồi mới vào
+for (const a of document.querySelectorAll(".menu a")) a.onclick = e => {
+  e.preventDefault();
+  $("loader").classList.add("run");
+  $("loader").hidden = false;
+  setTimeout(() => {
+    location.hash = a.getAttribute("href");
+    setTimeout(() => { $("loader").hidden = true; $("loader").classList.remove("run"); }, 50);
+  }, 1900);
+};
 onhashchange = route;
 route();
 </script>
